@@ -1,1 +1,1 @@
-"""Service layer for pipeline stages."""
+"""Service layer package."""

@@ -24,26 +24,18 @@ from werkzeug.utils import secure_filename
 
 try:
     from .config import get_settings
-    from .image_generator import ALLOWED_EXTENSIONS, UPLOADS_DIR, ImageGenerator
+    from .services.image_service import ALLOWED_EXTENSIONS, UPLOADS_DIR, ImageGenerator, MediaService
     from .scene_builder import Scene, SceneBuilder
-    from .script_generator import ScenePlan, ScriptGenerator, ScriptPackage, validate_script_structure
-    from .video_renderer import VideoRenderer
-    from .voice_generator import DEFAULT_VOICE, VOICE_PRESETS, VoiceGenerator
-    from .services.script_service import ScriptService
-    from .services.media_service import MediaService
-    from .services.voice_service import VoiceService
-    from .services.render_service import RenderService
+    from .services.script_service import ScenePlan, ScriptGenerator, ScriptPackage, ScriptService, validate_script_structure
+    from .services.video_service import RenderService, VideoRenderer
+    from .services.tts_service import DEFAULT_VOICE, VOICE_PRESETS, VoiceGenerator, VoiceService
 except ImportError:  # pragma: no cover
     from config import get_settings
-    from image_generator import ALLOWED_EXTENSIONS, UPLOADS_DIR, ImageGenerator
+    from services.image_service import ALLOWED_EXTENSIONS, UPLOADS_DIR, ImageGenerator, MediaService
     from scene_builder import Scene, SceneBuilder
-    from script_generator import ScenePlan, ScriptGenerator, ScriptPackage, validate_script_structure
-    from video_renderer import VideoRenderer
-    from voice_generator import DEFAULT_VOICE, VOICE_PRESETS, VoiceGenerator
-    from services.script_service import ScriptService
-    from services.media_service import MediaService
-    from services.voice_service import VoiceService
-    from services.render_service import RenderService
+    from services.script_service import ScenePlan, ScriptGenerator, ScriptPackage, ScriptService, validate_script_structure
+    from services.video_service import RenderService, VideoRenderer
+    from services.tts_service import DEFAULT_VOICE, VOICE_PRESETS, VoiceGenerator, VoiceService
 
 settings = get_settings()
 BASE_DIR = Path(__file__).resolve().parent
