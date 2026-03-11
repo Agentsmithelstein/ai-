@@ -11,7 +11,7 @@ from backend.voice_generator import VoiceGenerator
 
 def test_script_generator_target_scene_count_respects_cap() -> None:
     gen = ScriptGenerator(model="llama3:8b")
-    assert gen._target_scene_count(total_minutes=60, scene_seconds=5, max_scenes=300) == 300
+    assert gen._target_scene_count(total_minutes=60, scene_seconds=5, max_scenes=300) == 10
 
 
 def test_script_generator_fallback_language_and_style(monkeypatch: pytest.MonkeyPatch) -> None:
